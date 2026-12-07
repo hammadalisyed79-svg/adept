@@ -148,24 +148,54 @@ export default function AboutPage() {
       </Section>
 
       <Section className="bg-white" id="brand-partnerships">
-        <Container className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)] lg:items-start">
-          <div>
-            <SectionHeading
-              eyebrow="Pakistan"
-              title="Brand Partnerships"
-              description="ADEPT Fragrances is authorised by BWY Global to distribute BWY fragrances in Pakistan. BWY (Private) Limited operates the official online store and is the seller for orders placed on bwyfragrance.pk."
-            />
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href="/request-quote">Trade enquiry</Button>
-              <Button href="https://www.bwyfragrance.pk" variant="secondary">
-                Shop BWY Pakistan
-              </Button>
-              <Button href="https://www.bwyfragrance.com" variant="ghost">
-                BWY Global
-              </Button>
-            </div>
+        <Container>
+          <SectionHeading
+            eyebrow="Partnerships"
+            title="Brand Partnerships"
+            description="Two commercial relationships sit alongside ADEPT’s own services: the BWY brand, within a defined market scope, and an authorised dealership with DSM-Firmenich Fine Fragrances."
+          />
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            <article className="border border-charcoal/10 bg-ivory p-6 md:p-8">
+              <p className="text-xs font-medium uppercase tracking-wideish text-champagne-deep">
+                Brand scope
+              </p>
+              <h3 className="mt-3 font-display text-2xl text-charcoal">BWY Global</h3>
+              <div className="mt-4 space-y-4 text-sm leading-relaxed text-charcoal-muted">
+                <p>
+                  BWY is a United Kingdom fragrance house. BWY Global, at bwyfragrance.com, is
+                  registered as BWY FRAGRANCES (PRIVATE) LTD. The brand scope is its eau de parfum,
+                  sold through its own market stores.
+                </p>
+                <p>
+                  The United Kingdom operation is bwyfragrance.uk. In Pakistan, ADEPT Fragrances is
+                  authorised by BWY Global to distribute BWY fragrances. BWY (Private) Limited
+                  operates bwyfragrance.pk and is the seller for orders placed on that store.
+                </p>
+              </div>
+            </article>
+            <article className="border border-charcoal/10 bg-ivory p-6 md:p-8">
+              <p className="text-xs font-medium uppercase tracking-wideish text-champagne-deep">
+                Authorised dealer
+              </p>
+              <h3 className="mt-3 font-display text-2xl text-charcoal">
+                DSM-Firmenich Fine Fragrances
+              </h3>
+              <p className="mt-4 text-sm leading-relaxed text-charcoal-muted">
+                ADEPT Fragrances is an authorised dealer of DSM-Firmenich Fine Fragrances. Supply,
+                specifications, and commercial terms are confirmed in writing for each engagement.
+              </p>
+            </article>
           </div>
-          <address className="not-italic border border-charcoal/10 bg-ivory p-6 md:p-8">
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button href="/request-quote">Trade enquiry</Button>
+            <Button href="https://www.bwyfragrance.pk" variant="secondary">
+              Shop BWY Pakistan
+            </Button>
+            <Button href="https://www.bwyfragrance.com" variant="ghost">
+              BWY Global
+            </Button>
+          </div>
+          <address className="not-italic mt-10 max-w-xl border border-charcoal/10 bg-ivory p-6 md:p-8">
             <p className="text-xs font-medium uppercase tracking-wideish text-champagne-deep">
               Registered office
             </p>
