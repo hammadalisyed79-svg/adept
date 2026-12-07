@@ -162,9 +162,11 @@ export default function AboutPage() {
               <h3 className="mt-3 font-display text-2xl text-charcoal">BWY Global</h3>
               <div className="mt-4 space-y-4 text-sm leading-relaxed text-charcoal-muted">
                 <p>
-                  BWY is a United Kingdom fragrance house. BWY Global, at bwyfragrance.com, is
-                  registered as BWY FRAGRANCES (PRIVATE) LTD. The brand scope is its eau de parfum,
-                  sold through its own market stores.
+                  BWY is a United Kingdom fragrance house. BWY Global is the trading name of BWY
+                  FRAGRANCES (PRIVATE) LTD, Company No. 16752572, registered in England and Wales.
+                  The registered office is 1a Electric Parade, Seven Kings Road, Ilford, Essex,
+                  England, IG3 8BY. The company profile is at bwyfragrance.com. The brand scope is
+                  its eau de parfum, sold through its own market stores.
                 </p>
                 <p>
                   The United Kingdom operation is bwyfragrance.uk. In Pakistan, ADEPT Fragrances is
