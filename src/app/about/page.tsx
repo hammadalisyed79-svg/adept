@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { QuoteCta } from "@/components/QuoteCta";
+import { Button } from "@/components/ui/Button";
 import { Container, PageHero, Section, SectionHeading } from "@/components/ui/Section";
 import { company } from "@/lib/company";
 import { divisions } from "@/lib/navigation";
@@ -142,6 +143,22 @@ export default function AboutPage() {
               processing, filling, and packaging coordination according to the agreed brief and
               available partners.
             </p>
+          </div>
+        </Container>
+      </Section>
+
+      <Section className="bg-white" id="brand-partnerships">
+        <Container>
+          <SectionHeading
+            eyebrow="Pakistan"
+            title="Brand Partnerships"
+            description="Adept Fragrances is licensed by BWY Global to sell and distribute BWY fragrances in Pakistan."
+          />
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Button href="/request-quote">Trade enquiry</Button>
+            <Button href="https://www.bwyfragrance.pk" variant="secondary">
+              Shop BWY Pakistan
+            </Button>
           </div>
         </Container>
       </Section>
