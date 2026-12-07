@@ -148,18 +148,54 @@ export default function AboutPage() {
       </Section>
 
       <Section className="bg-white" id="brand-partnerships">
-        <Container>
-          <SectionHeading
-            eyebrow="Pakistan"
-            title="Brand Partnerships"
-            description="Adept Fragrances is BWY Global’s distributor for BWY fragrances in Pakistan. The official BWY online store in Pakistan is operated by BWY (Private) Limited."
-          />
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Button href="/request-quote">Trade enquiry</Button>
-            <Button href="https://www.bwyfragrance.pk" variant="secondary">
-              Shop BWY Pakistan
-            </Button>
+        <Container className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)] lg:items-start">
+          <div>
+            <SectionHeading
+              eyebrow="Pakistan"
+              title="Brand Partnerships"
+              description="ADEPT Fragrances is authorised by BWY Global to distribute BWY fragrances in Pakistan. BWY (Private) Limited operates the official online store and is the seller for orders placed on bwyfragrance.pk."
+            />
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button href="/request-quote">Trade enquiry</Button>
+              <Button href="https://www.bwyfragrance.pk" variant="secondary">
+                Shop BWY Pakistan
+              </Button>
+              <Button href="https://www.bwyfragrance.com" variant="ghost">
+                BWY Global
+              </Button>
+            </div>
           </div>
+          <address className="not-italic border border-charcoal/10 bg-ivory p-6 md:p-8">
+            <p className="text-xs font-medium uppercase tracking-wideish text-champagne-deep">
+              Registered office
+            </p>
+            <h3 className="mt-3 font-display text-2xl text-charcoal">BWY Global</h3>
+            <p className="mt-4 text-sm leading-relaxed text-charcoal">
+              BWY FRAGRANCES (PRIVATE) LTD
+              <br />
+              Company No. 16752572
+              <br />
+              Registered in England and Wales
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-charcoal-muted">
+              1a Electric Parade
+              <br />
+              Seven Kings Road
+              <br />
+              Ilford, Essex
+              <br />
+              England, IG3 8BY
+            </p>
+            <p className="mt-5 text-sm leading-relaxed">
+              <a
+                className="text-charcoal underline-offset-4 hover:underline"
+                href="https://www.bwyfragrance.com"
+                rel="noopener noreferrer"
+              >
+                www.bwyfragrance.com
+              </a>
+            </p>
+          </address>
         </Container>
       </Section>
 
