@@ -152,7 +152,7 @@ export default function AboutPage() {
           <SectionHeading
             eyebrow="Pakistan"
             title="Brand Partnerships"
-            description="Adept Fragrances is licensed by BWY Global to sell and distribute BWY fragrances in Pakistan."
+            description="Adept Fragrances is BWY Global’s distributor for BWY fragrances in Pakistan. The official BWY online store in Pakistan is operated by BWY (Private) Limited."
           />
           <div className="mt-6 flex flex-wrap gap-3">
             <Button href="/request-quote">Trade enquiry</Button>
