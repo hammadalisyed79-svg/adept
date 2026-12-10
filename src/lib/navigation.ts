@@ -137,6 +137,19 @@ export const navigation: readonly NavItem[] = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
+/**
+ * Five division cards: three across on large screens, two centered on the
+ * next row, and the fifth card centered when the grid is only two columns.
+ */
+export function divisionGridClass(index: number): string {
+  const desktop = "lg:col-span-2";
+  if (index === 3) return `${desktop} lg:col-start-2`;
+  if (index === 4) {
+    return `${desktop} sm:col-span-2 sm:w-[calc((100%-1.25rem)/2)] sm:justify-self-center lg:w-auto lg:justify-self-stretch`;
+  }
+  return desktop;
+}
+
 export const divisions = [
   {
     title: "Fragrance Trading",

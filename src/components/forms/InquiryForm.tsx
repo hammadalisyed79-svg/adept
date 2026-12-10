@@ -221,7 +221,7 @@ export function InquiryForm({ defaultType, sourcePage }: Props) {
   }
 
   const fieldClass =
-    "mt-1.5 w-full border border-charcoal/15 bg-white px-3.5 py-3 text-sm text-charcoal outline-none transition duration-soft focus:border-champagne focus:ring-1 focus:ring-champagne";
+    "mt-1.5 w-full border border-charcoal/15 bg-white px-3.5 py-3 text-base text-charcoal outline-none transition duration-soft focus:border-champagne focus:ring-1 focus:ring-champagne md:text-sm";
   const labelClass = "block text-sm font-medium text-charcoal";
   const errorClass = "mt-1 text-xs text-red-700";
   const checkClass =
@@ -231,7 +231,7 @@ export function InquiryForm({ defaultType, sourcePage }: Props) {
     <form
       onSubmit={onSubmit}
       noValidate
-      className="relative space-y-2 border border-charcoal/10 bg-white p-6 md:p-10 lg:p-12"
+      className="relative space-y-2 border border-charcoal/10 bg-white p-5 sm:p-6 md:p-10 lg:p-12"
     >
       <div className="mb-6">
         <h2 className="font-display text-2xl text-charcoal md:text-3xl">Project inquiry</h2>

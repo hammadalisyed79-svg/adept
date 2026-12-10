@@ -12,27 +12,27 @@ export function ProcessTimeline({ compact = false, limit, className = "" }: Prop
 
   return (
     <div className={className}>
-      <ol className="hidden xl:grid xl:grid-cols-8 xl:gap-3">
+      <ol className="hidden lg:grid lg:grid-cols-4 lg:gap-x-6 lg:gap-y-10">
         {steps.map((step, i) => (
           <li key={step.number} className="relative flex flex-col">
-            {i < steps.length - 1 && (
+            {i < steps.length - 1 && (i + 1) % 4 !== 0 && (
               <span
-                className="absolute left-[calc(50%+1.25rem)] top-4 right-0 h-px bg-charcoal/15"
+                className="absolute left-8 top-4 right-[-1.5rem] h-px bg-charcoal/15"
                 aria-hidden
               />
             )}
-            <span className="relative z-10 flex h-8 w-8 items-center justify-center border border-champagne/50 bg-white font-display text-xs text-champagne-deep">
+            <span className="relative z-10 flex h-8 w-8 items-center justify-center border border-champagne bg-white font-display text-sm text-champagne-deep">
               {step.number}
             </span>
-            <h3 className="mt-4 font-display text-base leading-snug text-charcoal">{step.title}</h3>
-            <p className="mt-2 text-xs leading-relaxed text-charcoal-muted">
+            <h3 className="mt-4 font-display text-xl leading-snug text-charcoal">{step.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-charcoal-muted">
               {compact ? step.short : step.description}
             </p>
           </li>
         ))}
       </ol>
 
-      <ol className="relative space-y-0 border-l border-charcoal/15 pl-6 xl:hidden">
+      <ol className="relative space-y-0 border-l border-charcoal/15 pl-6 lg:hidden">
         {steps.map((step) => (
           <li key={step.number} className="relative pb-8 last:pb-0">
             <span

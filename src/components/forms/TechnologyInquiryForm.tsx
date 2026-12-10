@@ -71,7 +71,7 @@ function Field({
 }
 
 const inputClass =
-  "w-full border border-charcoal/15 bg-white px-3 py-2.5 text-sm text-charcoal outline-none transition focus:border-champagne";
+  "w-full border border-charcoal/15 bg-white px-3 py-3 text-base text-charcoal outline-none transition focus:border-champagne md:py-2.5 md:text-sm";
 
 export function TechnologyInquiryForm({ defaultType, sourcePage }: Props) {
   const [inquiryType, setInquiryType] = useState<TechnologyInquiryType>(

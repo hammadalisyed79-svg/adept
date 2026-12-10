@@ -50,19 +50,19 @@ export function QuoteCta({
               </p>
             )}
           </div>
-          <div className="flex flex-wrap gap-3 md:justify-end">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap md:justify-end">
             {primaryIsMailto ? (
-              <a href={primaryHref} className={champagneLinkClass}>
+              <a href={primaryHref} className={`${champagneLinkClass} w-full sm:w-auto`}>
                 {primaryLabel}
               </a>
             ) : (
-              <Button href={primaryHref} variant="champagne">
+              <Button href={primaryHref} variant="champagne" className="w-full sm:w-auto">
                 {primaryLabel}
               </Button>
             )}
             <Link
               href={secondaryHref}
-              className="inline-flex items-center justify-center border border-ivory/30 px-6 py-3 text-sm text-ivory transition hover:border-ivory hover:bg-ivory/5"
+              className="inline-flex w-full items-center justify-center border border-ivory/30 px-6 py-3 text-center text-sm text-ivory transition hover:border-ivory hover:bg-ivory/5 sm:w-auto"
             >
               {secondaryLabel}
             </Link>

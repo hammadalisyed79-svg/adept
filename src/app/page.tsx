@@ -11,7 +11,7 @@ import { industries } from "@/content/industries";
 import { divisionMediaByHref, industryMediaBySlug } from "@/content/media";
 import { technologyServices } from "@/content/technology";
 import { company } from "@/lib/company";
-import { divisions } from "@/lib/navigation";
+import { divisionGridClass, divisions } from "@/lib/navigation";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -29,7 +29,7 @@ export default function HomePage() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-charcoal/10 bg-ivory">
-        <Container className="grid items-center gap-10 py-16 md:py-24 lg:grid-cols-2 lg:gap-14">
+        <Container className="grid items-center gap-8 py-12 md:gap-10 md:py-20 lg:grid-cols-2 lg:gap-14 lg:py-24">
           <div className="order-1">
             <p className="text-xs font-medium uppercase tracking-wideish text-champagne-deep">
               {company.name}
@@ -37,12 +37,14 @@ export default function HomePage() {
             <h1 className="mt-4 max-w-xl font-display text-4xl leading-[1.08] text-charcoal md:text-5xl lg:text-6xl">
               {company.heroHeadline}
             </h1>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-charcoal-muted">
+            <p className="mt-5 max-w-md text-base leading-relaxed text-charcoal-muted md:mt-6 md:text-lg">
               {company.heroSupporting}
             </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Button href="/#divisions">Explore Our Solutions</Button>
-              <Button href="/request-quote" variant="secondary">
+            <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
+              <Button href="/#divisions" className="w-full sm:w-auto">
+                Explore Our Solutions
+              </Button>
+              <Button href="/request-quote" variant="secondary" className="w-full sm:w-auto">
                 Request a Quote
               </Button>
             </div>
@@ -69,7 +71,7 @@ export default function HomePage() {
             title="Five business divisions"
             description="Fragrance concentrates, packaging, manufacturing, private label, and Technology & Growth — coordinated for B2B brand builders."
           />
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 md:mt-12 md:gap-5 lg:grid-cols-3">
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 md:mt-12 lg:grid-cols-6">
             {divisions.map((d, i) => (
               <EditorialImageCard
                 key={d.href}
@@ -80,6 +82,7 @@ export default function HomePage() {
                 title={d.title}
                 description={d.summary}
                 aspectClassName="aspect-[16/10]"
+                className={divisionGridClass(i)}
               />
             ))}
           </div>
@@ -143,9 +146,11 @@ export default function HomePage() {
             description="Source individual components or coordinate a complete packaging system through ADEPT."
           />
           <PackagingVisualGrid className="mt-8 md:mt-12" />
-          <div className="mt-7 flex flex-wrap gap-3 md:mt-8">
-            <Button href="/request-quote?type=PACKAGING_COMPONENTS">Request a Quote</Button>
-            <Button href="/packaging" variant="secondary">
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap md:mt-8">
+            <Button href="/request-quote?type=PACKAGING_COMPONENTS" className="w-full sm:w-auto">
+              Request a Quote
+            </Button>
+            <Button href="/packaging" variant="secondary" className="w-full sm:w-auto">
               All packaging
             </Button>
           </div>
@@ -260,7 +265,7 @@ export default function HomePage() {
             eyebrow="Industries we serve"
             title="Industries shaped by fragrance"
           />
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 md:mt-12 md:gap-5 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 md:mt-12 md:gap-5 xl:grid-cols-4">
             {industries.map((ind) => (
               <Link
                 key={ind.slug}

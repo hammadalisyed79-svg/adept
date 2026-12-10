@@ -226,29 +226,30 @@ export function AdeptAssistant() {
   };
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex justify-end p-3 sm:inset-x-auto sm:bottom-3 sm:right-3 sm:p-4 md:bottom-4 md:right-4 md:p-5">
+    <div
+      className={`pointer-events-none fixed inset-x-0 bottom-0 flex justify-end p-4 sm:inset-x-auto sm:bottom-4 sm:right-4 sm:p-0 ${
+        panel === "open" ? "z-[80]" : "z-40"
+      }`}
+    >
       {panel !== "open" && (
-        <div className="pointer-events-auto mb-[max(0.25rem,env(safe-area-inset-bottom))] flex justify-end pb-2 sm:pb-0">
+        <div className="pointer-events-auto mb-[max(0px,env(safe-area-inset-bottom))] flex justify-end">
           <button
             type="button"
-            className="group flex max-w-[14rem] items-center gap-2.5 rounded-sm border border-charcoal/15 bg-charcoal px-4 py-3 text-ivory shadow-md transition-colors duration-soft hover:bg-charcoal-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-ivory sm:max-w-none sm:gap-3 sm:px-5 sm:py-3.5"
+            className="group flex h-12 w-12 items-center justify-center rounded-sm border border-charcoal/15 bg-charcoal text-ivory shadow-md transition-colors duration-soft hover:bg-charcoal-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-ivory sm:h-auto sm:w-auto sm:gap-2.5 sm:px-4 sm:py-2.5"
             aria-expanded={false}
             aria-controls={panelId}
+            aria-label={`${ASSISTANT_NAME}, ${ASSISTANT_STATUS}`}
             onClick={openChat}
           >
             <span
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-champagne text-charcoal sm:h-10 sm:w-10"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-champagne text-charcoal"
               aria-hidden
             >
               <ChatIcon />
             </span>
-            <span className="min-w-0 text-left">
-              <span className="block truncate text-sm font-medium tracking-wide">
-                {ASSISTANT_NAME}
-              </span>
-              <span className="block truncate text-xs text-ivory/70">
-                {ASSISTANT_STATUS}
-              </span>
+            <span className="hidden min-w-0 text-left sm:block">
+              <span className="block text-sm font-medium tracking-wide">{ASSISTANT_NAME}</span>
+              <span className="block text-xs text-ivory/70">{ASSISTANT_STATUS}</span>
             </span>
           </button>
         </div>
@@ -387,7 +388,7 @@ export function AdeptAssistant() {
                       ? "Your name…"
                       : "Type your message…"
                   }
-                  className="min-h-[3.25rem] w-full flex-1 resize-none rounded-sm border border-charcoal/15 bg-ivory-soft px-3.5 py-2.5 text-sm text-charcoal placeholder:text-charcoal-muted/60 focus:border-champagne focus:outline-none focus:ring-1 focus:ring-champagne disabled:opacity-60"
+                  className="min-h-[3.25rem] w-full flex-1 resize-none rounded-sm border border-charcoal/15 bg-ivory-soft px-3.5 py-2.5 text-base text-charcoal placeholder:text-charcoal-muted/60 focus:border-champagne focus:outline-none focus:ring-1 focus:ring-champagne disabled:opacity-60 md:text-sm"
                 />
                 <button
                   type="submit"

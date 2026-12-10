@@ -4,7 +4,7 @@ import { QuoteCta } from "@/components/QuoteCta";
 import { Button } from "@/components/ui/Button";
 import { Container, PageHero, Section, SectionHeading } from "@/components/ui/Section";
 import { company } from "@/lib/company";
-import { divisions } from "@/lib/navigation";
+import { divisionGridClass, divisions } from "@/lib/navigation";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -58,12 +58,12 @@ export default function AboutPage() {
             title="Five business divisions"
             description="Each division offers a distinct commercial pathway — with Technology & Growth providing ERP, websites, marketing, and AI support."
           />
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {divisions.map((d) => (
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+            {divisions.map((d, i) => (
               <Link
                 key={d.href}
                 href={d.href}
-                className="group flex h-full flex-col border border-charcoal/10 bg-ivory p-6 transition hover:border-champagne/40"
+                className={`group flex h-full flex-col border border-charcoal/10 bg-ivory p-6 transition hover:border-champagne/40 ${divisionGridClass(i)}`}
               >
                 <p className="text-xs uppercase tracking-wideish text-champagne-deep">{d.mode}</p>
                 <h3 className="mt-2 font-display text-2xl text-charcoal group-hover:text-champagne-deep">

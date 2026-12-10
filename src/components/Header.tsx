@@ -45,6 +45,19 @@ export function Header() {
   }, [open]);
 
   useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      setExpanded(null);
+      setDesktopOpen(null);
+      blurActiveElement();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  useEffect(() => {
     setOpen(false);
     setExpanded(null);
     setDesktopOpen(null);
@@ -158,7 +171,7 @@ export function Header() {
                 <li key={child.href}>
                   <Link
                     href={child.href}
-                    className={`block py-2.5 text-sm ${
+                    className={`block py-3 text-base ${
                       isChildActive(child.href)
                         ? "text-charcoal"
                         : "text-charcoal-muted"
@@ -179,7 +192,7 @@ export function Header() {
           <li key={childKey(entry, index)}>
             <Link
               href={entry.href}
-              className={`block py-2.5 text-sm ${
+              className={`block py-3 text-base ${
                 isChildActive(entry.href)
                   ? "text-charcoal"
                   : "text-charcoal-muted"
@@ -196,11 +209,20 @@ export function Header() {
     });
 
   return (
-    <header className="sticky top-0 z-50 border-b border-charcoal/10 bg-ivory/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-50">
+      {open && (
+        <button
+          type="button"
+          className="fixed inset-0 z-30 bg-charcoal/35 lg:hidden"
+          aria-label="Close menu"
+          onClick={closeMenu}
+        />
+      )}
+      <div className="relative z-40 border-b border-charcoal/10 bg-ivory/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm">
       <div className="mx-auto flex max-w-content items-center justify-between gap-4 px-5 py-3.5 md:px-8">
         <Logo />
 
-        <nav className="hidden items-center gap-5 lg:flex xl:gap-6" aria-label="Primary">
+        <nav className="hidden items-center gap-4 lg:flex xl:gap-6" aria-label="Primary">
           {navigation.map((item) =>
             item.children ? (
               <div
@@ -211,7 +233,7 @@ export function Header() {
               >
                 <button
                   type="button"
-                  className={`whitespace-nowrap text-sm tracking-wide transition-colors duration-soft ${
+                  className={`whitespace-nowrap rounded-sm px-0.5 py-2 text-sm tracking-wide transition-colors duration-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 ${
                     parentActive(item)
                       ? "text-champagne-deep"
                       : "text-charcoal-muted hover:text-charcoal"
@@ -244,7 +266,7 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`whitespace-nowrap text-sm tracking-wide transition-colors duration-soft ${
+                className={`whitespace-nowrap rounded-sm px-0.5 py-2 text-sm tracking-wide transition-colors duration-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 ${
                   isActive(item.href)
                     ? "text-champagne-deep"
                     : "text-charcoal-muted hover:text-charcoal"
@@ -268,7 +290,7 @@ export function Header() {
 
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center border border-charcoal/15 text-charcoal lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center border border-charcoal/15 text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 lg:hidden"
           aria-expanded={open}
           aria-controls={menuId}
           aria-label={open ? "Close menu" : "Open menu"}
@@ -289,15 +311,15 @@ export function Header() {
 
       <div
         id={menuId}
-        className={`border-t border-charcoal/10 bg-ivory lg:hidden ${open ? "block" : "hidden"}`}
+        className={`absolute inset-x-0 top-full z-10 max-h-[calc(100dvh-100%)] overflow-y-auto overscroll-contain border-t border-charcoal/10 bg-ivory shadow-sm lg:hidden ${open ? "block" : "hidden"}`}
       >
-        <nav className="mx-auto flex max-w-content flex-col gap-1 px-5 py-4" aria-label="Mobile">
+        <nav className="mx-auto flex max-w-content flex-col gap-1 px-5 py-4 pb-8" aria-label="Mobile">
           {navigation.map((item) =>
             item.children ? (
               <div key={item.label}>
                 <button
                   type="button"
-                  className="flex w-full items-center justify-between py-3 text-left text-base text-charcoal"
+                  className="flex min-h-12 w-full items-center justify-between py-3 text-left text-base text-charcoal"
                   aria-expanded={expanded === item.label}
                   onClick={() =>
                     setExpanded((v) => (v === item.label ? null : item.label))
@@ -316,7 +338,7 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="py-3 text-base text-charcoal"
+                className="flex min-h-12 items-center py-3 text-base text-charcoal"
                 onClick={closeMenu}
               >
                 {item.label}
@@ -331,6 +353,7 @@ export function Header() {
             Request a Quote
           </Link>
         </nav>
+      </div>
       </div>
     </header>
   );
