@@ -169,10 +169,16 @@ export default function AboutPage() {
                   its eau de parfum, sold through its own market stores.
                 </p>
                 <p>
-                  The United Kingdom operation is bwyfragrance.uk. In Pakistan, ADEPT Fragrances is
-                  authorised by BWY Global to distribute BWY fragrances. BWY (Private) Limited
-                  operates bwyfragrance.pk and is the seller for orders placed on that store.
+                  The United Kingdom operation is bwyfragrance.uk. BWY (Private) Limited operates
+                  bwyfragrance.pk and is the seller for orders placed on that store.
                 </p>
+                <div className="border-t border-charcoal/10 pt-4">
+                  <h4 className="font-medium text-charcoal">Certificate of Authorisation</h4>
+                  <p className="mt-1">
+                    BWY Global authorises ADEPT Fragrances to market, sell and distribute BWY
+                    fragrances in Pakistan.
+                  </p>
+                </div>
               </div>
             </article>
             <article className="border border-charcoal/10 bg-ivory p-6 md:p-8">
