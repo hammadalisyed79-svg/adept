@@ -178,6 +178,9 @@ export default function AboutPage() {
                     BWY Global authorises ADEPT Fragrances to market, sell and distribute BWY
                     fragrances in Pakistan.
                   </p>
+                  <p className="mt-2 text-xs text-charcoal-muted">
+                    Certificate reference: <span className="font-medium text-charcoal">BWY-UK-2026PK01</span>
+                  </p>
                 </div>
               </div>
             </article>
