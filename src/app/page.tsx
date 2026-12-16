@@ -41,8 +41,8 @@ export default function HomePage() {
               {company.heroSupporting}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
-              <Button href="/#divisions" className="w-full sm:w-auto">
-                Explore Our Solutions
+              <Button href="/#application-finder" className="w-full sm:w-auto">
+                Explore by Application
               </Button>
               <Button href="/request-quote" variant="secondary" className="w-full sm:w-auto">
                 Request a Quote
@@ -62,6 +62,52 @@ export default function HomePage() {
           </div>
         </Container>
       </section>
+
+      {/* Application finder */}
+      <Section id="application-finder" className="scroll-mt-24 border-b border-charcoal/10 bg-white">
+        <Container className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+          <div className="min-w-0">
+            <SectionHeading
+              eyebrow="Application finder"
+              title="What are you making?"
+              description="Choose your product category to see the applications ADEPT supports and find the right place to start."
+            />
+            <Button href="/#divisions" variant="secondary" className="mt-6 w-full sm:w-auto">
+              Browse all services
+            </Button>
+          </div>
+          <div className="min-w-0 space-y-3">
+            {industries.map((industry, index) => (
+              <details key={industry.slug} name="adept-application" className="group border border-charcoal/10 bg-ivory open:border-champagne">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3 text-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal [&::-webkit-details-marker]:hidden sm:px-6">
+                  <span aria-hidden="true" className="shrink-0 text-xs tracking-wideish text-charcoal-muted">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="min-w-0 flex-1 font-display text-lg sm:text-xl">{industry.title}</span>
+                  <span aria-hidden="true" className="shrink-0 text-xl">
+                    <span className="group-open:hidden">+</span>
+                    <span className="hidden group-open:inline">−</span>
+                  </span>
+                </summary>
+                <div className="border-t border-charcoal/10 px-4 py-5 sm:px-6">
+                  <p className="text-sm leading-relaxed text-charcoal-muted">{industry.summary}</p>
+                  <ul className="mt-4 list-disc gap-x-6 gap-y-2 space-y-2 pl-5 text-sm text-charcoal sm:grid sm:grid-cols-2 sm:space-y-0" aria-label="Example applications">
+                    {industry.applications.map((application) => <li key={application}>{application}</li>)}
+                  </ul>
+                  <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+                    <Button href={`/industries/${industry.slug}`} variant="secondary">
+                      Explore this industry
+                    </Button>
+                    <Button href="/request-quote?type=FRAGRANCE_TRADING">
+                      Request a fragrance quote
+                    </Button>
+                  </div>
+                </div>
+              </details>
+            ))}
+          </div>
+        </Container>
+      </Section>
 
       {/* Five divisions */}
       <Section id="divisions" className="bg-white">
