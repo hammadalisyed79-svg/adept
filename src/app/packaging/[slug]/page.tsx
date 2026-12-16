@@ -7,6 +7,7 @@ import { getPublishedProducts } from "@/content/catalogue";
 import { getMedia, packagingMediaBySlug, type MediaKey } from "@/content/media";
 import { getPackagingCategory, packagingCategories } from "@/content/packaging";
 import { pageMetadata } from "@/lib/seo";
+import { briefCategories, briefSizes } from "@/lib/packaging-brief";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -64,6 +65,56 @@ export default async function PackagingCategoryPage({ params }: Props) {
           </ul>
         </Container>
       </Section>
+
+      {(slug === "complete-packaging-sets" || slug === "perfume-bottles") && (
+        <Section id="packaging-brief" className="scroll-mt-24 bg-white">
+          <Container className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+            <div className="min-w-0">
+              <p className="text-xs font-medium uppercase tracking-wideish text-champagne-deep">Packaging inquiry</p>
+              <h2 className="mt-3 font-display text-3xl text-charcoal md:text-4xl">Build your packaging brief</h2>
+              <p className="mt-4 max-w-prose text-sm leading-relaxed text-charcoal-muted">
+                Start with what you need. Review and edit it on the next screen before sending your inquiry.
+              </p>
+              <p className="mt-4 text-sm leading-relaxed text-charcoal-muted">
+                Sizes are preferences only. Stock, pricing and technical fit are confirmed after review.
+              </p>
+            </div>
+            <form action="/request-quote" method="get" className="min-w-0 border border-charcoal/10 bg-ivory p-5 md:p-8">
+              <input type="hidden" name="type" value="PACKAGING_COMPONENTS" />
+              <input type="hidden" name="briefFrom" value={slug} />
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="grid gap-2 text-sm font-medium text-charcoal">
+                  What do you need?
+                  <select name="briefCategory" defaultValue={slug === "perfume-bottles" ? "bottles" : "sets"} className="w-full border border-charcoal/25 bg-white px-3 py-2.5 text-charcoal">
+                    {Object.entries(briefCategories).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                  </select>
+                </label>
+                <label className="grid gap-2 text-sm font-medium text-charcoal">
+                  New packaging or a match?
+                  <select name="briefMode" className="w-full border border-charcoal/25 bg-white px-3 py-2.5 text-charcoal">
+                    <option value="new">Source for a new project</option>
+                    <option value="match">Match an existing component</option>
+                  </select>
+                </label>
+                <label className="grid gap-2 text-sm font-medium text-charcoal">
+                  Bottle capacity (optional)
+                  <select name="briefSize" className="w-full border border-charcoal/25 bg-white px-3 py-2.5 text-charcoal">
+                    <option value="">Not sure yet</option>
+                    {briefSizes.map((n) => <option key={n} value={n}>{n} mL</option>)}
+                  </select>
+                </label>
+                <label className="grid gap-2 text-sm font-medium text-charcoal">
+                  Estimated quantity (optional)
+                  <input name="briefQuantity" type="number" min="1" max="99999999" step="1" inputMode="numeric" placeholder="e.g. 1000" className="w-full border border-charcoal/25 bg-white px-3 py-2.5 text-charcoal" />
+                </label>
+              </div>
+              <div className="mt-6">
+                <Button type="submit" className="w-full sm:w-auto">Review my brief</Button>
+              </div>
+            </form>
+          </Container>
+        </Section>
+      )}
 
       <Section>
         <Container className="grid gap-10 lg:grid-cols-2">

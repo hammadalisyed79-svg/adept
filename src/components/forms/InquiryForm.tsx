@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { FormEvent, useMemo, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
+import type { PackagingBrief } from "@/lib/packaging-brief";
 import {
   industries,
   inquiryTypes,
@@ -24,6 +25,7 @@ const typeLabels: Record<(typeof inquiryTypes)[number], string> = {
 type Props = {
   defaultType?: (typeof inquiryTypes)[number];
   sourcePage?: string;
+  packagingBrief?: PackagingBrief;
 };
 
 const emptyLine = (): PackagingLineItem => ({
@@ -55,12 +57,12 @@ function FormSection({
   );
 }
 
-export function InquiryForm({ defaultType, sourcePage }: Props) {
+export function InquiryForm({ defaultType, sourcePage, packagingBrief }: Props) {
   const router = useRouter();
   const [inquiryType, setInquiryType] = useState<(typeof inquiryTypes)[number]>(
     defaultType ?? "FRAGRANCE_TRADING",
   );
-  const [packagingCats, setPackagingCats] = useState<string[]>([]);
+  const [packagingCats, setPackagingCats] = useState<string[]>(packagingBrief ? [packagingBrief.category] : []);
   const [lineItems, setLineItems] = useState<PackagingLineItem[]>([emptyLine()]);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitting, setSubmitting] = useState(false);
@@ -384,6 +386,7 @@ export function InquiryForm({ defaultType, sourcePage }: Props) {
             <input
               id="estimatedQuantity"
               name="estimatedQuantity"
+              defaultValue={packagingBrief?.quantity ?? ""}
               className={fieldClass}
               required
               placeholder="e.g. 50"
@@ -399,7 +402,7 @@ export function InquiryForm({ defaultType, sourcePage }: Props) {
               name="quantityUnit"
               className={fieldClass}
               required
-              defaultValue=""
+              defaultValue={packagingBrief?.unit ?? ""}
             >
               <option value="" disabled>
                 Select unit
@@ -448,7 +451,7 @@ export function InquiryForm({ defaultType, sourcePage }: Props) {
                   <label className={labelClass} htmlFor="capacitySize">
                     Capacity / size
                   </label>
-                  <input id="capacitySize" name="capacitySize" className={fieldClass} />
+                  <input id="capacitySize" name="capacitySize" defaultValue={packagingBrief?.size ?? ""} className={fieldClass} />
                 </div>
                 <div>
                   <label className={labelClass} htmlFor="material">
@@ -485,6 +488,7 @@ export function InquiryForm({ defaultType, sourcePage }: Props) {
                   <textarea
                     id="matchingRequirements"
                     name="matchingRequirements"
+                    defaultValue={packagingBrief?.matching ?? ""}
                     rows={3}
                     className={fieldClass}
                     placeholder="Describe matching needs. Technical compatibility is confirmed after review."

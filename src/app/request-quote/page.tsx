@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Container, PageHero, Section } from "@/components/ui/Section";
 import { company } from "@/lib/company";
 import { inquiryTypes } from "@/lib/validation/inquiry";
+import { readPackagingBrief, type BriefQuery } from "@/lib/packaging-brief";
 
 export const metadata: Metadata = pageMetadata({
   title: "Request a Quote",
@@ -14,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/request-quote",
 });
 
-type Props = { searchParams: Promise<{ type?: string }> };
+type Props = { searchParams: Promise<BriefQuery> };
 
 function WhatHappensNextPanel() {
   return (
@@ -54,7 +55,8 @@ function WhatHappensNextPanel() {
 
 export default async function RequestQuotePage({ searchParams }: Props) {
   const params = await searchParams;
-  const typeParam = params.type?.toUpperCase();
+  const packagingBrief = readPackagingBrief(params);
+  const typeParam = typeof params.type === "string" ? params.type.toUpperCase() : undefined;
   const defaultType = inquiryTypes.includes(typeParam as (typeof inquiryTypes)[number])
     ? (typeParam as (typeof inquiryTypes)[number])
     : undefined;
@@ -69,7 +71,23 @@ export default async function RequestQuotePage({ searchParams }: Props) {
       <Section className="bg-white">
         <Container className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start xl:grid-cols-[minmax(0,1fr)_22rem]">
           <div className="order-1 min-w-0">
-            <InquiryForm defaultType={defaultType} sourcePage="/request-quote" />
+            {packagingBrief && (
+              <div className="mb-6 border border-charcoal/10 bg-ivory p-5">
+                <h2 className="font-display text-xl text-charcoal">Review your packaging brief</h2>
+                <p className="mt-2 text-sm leading-relaxed text-charcoal-muted">
+                  {packagingBrief.category}
+                  {packagingBrief.quantity ? ` · ${packagingBrief.quantity} ${packagingBrief.unit}` : " · quantity to confirm"}
+                  {packagingBrief.size ? ` · ${packagingBrief.size} bottle preference` : ""}
+                  {packagingBrief.matching ? " · matching existing packaging" : ""}
+                </p>
+                <p className="mt-2 text-sm text-charcoal-muted">You can edit every field below. Nothing has been sent.</p>
+              </div>
+            )}
+            <InquiryForm
+              defaultType={defaultType}
+              sourcePage={packagingBrief?.sourcePage ?? "/request-quote"}
+              packagingBrief={packagingBrief}
+            />
           </div>
 
           {/* Single panel: below form on mobile, sticky sidebar on desktop */}
