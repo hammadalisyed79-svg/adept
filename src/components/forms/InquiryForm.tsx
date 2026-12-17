@@ -23,6 +23,7 @@ const typeLabels: Record<(typeof inquiryTypes)[number], string> = {
 
 type Props = {
   defaultType?: (typeof inquiryTypes)[number];
+  defaultIndustry?: (typeof industries)[number];
   sourcePage?: string;
 };
 
@@ -55,7 +56,7 @@ function FormSection({
   );
 }
 
-export function InquiryForm({ defaultType, sourcePage }: Props) {
+export function InquiryForm({ defaultType, defaultIndustry, sourcePage }: Props) {
   const router = useRouter();
   const [inquiryType, setInquiryType] = useState<(typeof inquiryTypes)[number]>(
     defaultType ?? "FRAGRANCE_TRADING",
@@ -266,7 +267,7 @@ export function InquiryForm({ defaultType, sourcePage }: Props) {
             <label className={labelClass} htmlFor="industry">
               Industry *
             </label>
-            <select id="industry" name="industry" className={fieldClass} required defaultValue="">
+            <select id="industry" name="industry" className={fieldClass} required defaultValue={defaultIndustry ?? ""}>
               <option value="" disabled>
                 Select industry
               </option>

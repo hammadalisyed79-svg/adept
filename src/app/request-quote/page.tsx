@@ -5,7 +5,8 @@ import { MediaImage } from "@/components/media/MediaImage";
 import { Button } from "@/components/ui/Button";
 import { Container, PageHero, Section } from "@/components/ui/Section";
 import { company } from "@/lib/company";
-import { inquiryTypes } from "@/lib/validation/inquiry";
+import { industries, inquiryTypes } from "@/lib/validation/inquiry";
+import { getIndustry } from "@/content/industries";
 
 export const metadata: Metadata = pageMetadata({
   title: "Request a Quote",
@@ -14,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/request-quote",
 });
 
-type Props = { searchParams: Promise<{ type?: string }> };
+type Props = { searchParams: Promise<{ type?: string | string[]; industry?: string | string[] }> };
 
 function WhatHappensNextPanel() {
   return (
@@ -54,10 +55,12 @@ function WhatHappensNextPanel() {
 
 export default async function RequestQuotePage({ searchParams }: Props) {
   const params = await searchParams;
-  const typeParam = params.type?.toUpperCase();
+  const typeParam = typeof params.type === "string" ? params.type.toUpperCase() : undefined;
   const defaultType = inquiryTypes.includes(typeParam as (typeof inquiryTypes)[number])
     ? (typeParam as (typeof inquiryTypes)[number])
     : undefined;
+  const industrySlug = typeof params.industry === "string" ? params.industry : "";
+  const defaultIndustry = industries.find((value) => value === getIndustry(industrySlug)?.quoteIndustry);
 
   return (
     <>
@@ -69,7 +72,12 @@ export default async function RequestQuotePage({ searchParams }: Props) {
       <Section className="bg-white">
         <Container className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start xl:grid-cols-[minmax(0,1fr)_22rem]">
           <div className="order-1 min-w-0">
-            <InquiryForm defaultType={defaultType} sourcePage="/request-quote" />
+            <InquiryForm
+              key={`${defaultType ?? "default"}:${defaultIndustry ?? "none"}`}
+              defaultType={defaultType}
+              defaultIndustry={defaultIndustry}
+              sourcePage="/request-quote"
+            />
           </div>
 
           {/* Single panel: below form on mobile, sticky sidebar on desktop */}

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { QuoteCta } from "@/components/QuoteCta";
 import { Container, PageHero, Section } from "@/components/ui/Section";
-import { getIndustry, industries } from "@/content/industries";
+import { getIndustry, industries, industryQuoteHref } from "@/content/industries";
 import { getMedia, industryMediaBySlug } from "@/content/media";
 import { pageMetadata } from "@/lib/seo";
 
@@ -43,6 +43,18 @@ export default async function IndustryDetailPage({ params }: Props) {
         description={industry.summary}
         mediaKey={mediaKey}
       />
+      {industry.briefExample && (
+        <Section className="bg-ivory">
+          <Container>
+            <div className="max-w-3xl border-l-2 border-champagne pl-5 md:pl-7">
+              <p className="text-xs font-medium uppercase tracking-wideish text-champagne-deep">Application example</p>
+              <h2 className="mt-2 font-display text-3xl text-charcoal">{industry.briefExample.title}</h2>
+              <p className="mt-4 leading-relaxed text-charcoal">{industry.briefExample.description}</p>
+              <p className="mt-3 text-sm leading-relaxed text-charcoal-muted">{industry.briefExample.usefulDetails}</p>
+            </div>
+          </Container>
+        </Section>
+      )}
       <Section>
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
@@ -75,7 +87,11 @@ export default async function IndustryDetailPage({ params }: Props) {
           </div>
         </Container>
       </Section>
-      <QuoteCta title={`Discuss ${industry.title.toLowerCase()} requirements`} />
+      <QuoteCta
+        title={`Discuss ${industry.title.toLowerCase()} requirements`}
+        description={industry.briefExample?.usefulDetails}
+        primaryHref={industryQuoteHref(industry)}
+      />
     </>
   );
 }

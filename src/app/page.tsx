@@ -7,7 +7,7 @@ import { MediaImage } from "@/components/media/MediaImage";
 import { PackagingVisualGrid } from "@/components/media/PackagingVisualGrid";
 import { Button } from "@/components/ui/Button";
 import { Container, Section, SectionHeading } from "@/components/ui/Section";
-import { industries } from "@/content/industries";
+import { industries, industryQuoteHref } from "@/content/industries";
 import { divisionMediaByHref, industryMediaBySlug } from "@/content/media";
 import { technologyServices } from "@/content/technology";
 import { company } from "@/lib/company";
@@ -38,7 +38,7 @@ export default function HomePage() {
               {company.heroHeadline}
             </h1>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-charcoal-muted">
-              {company.heroSupporting}
+              Develop a perfume, select a fragrance for detergent or home care, or source the packaging and production support to take it to market.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Button href="/#divisions">Explore Our Solutions</Button>
@@ -61,6 +61,56 @@ export default function HomePage() {
         </Container>
       </section>
 
+      {/* Industries */}
+      <Section id="industries" className="bg-white">
+        <Container>
+          <SectionHeading
+            eyebrow="Industries we serve"
+            title="Fragrance for perfume and everyday products"
+            description="Start with the application: a perfume to develop, or a detergent or cleaner to fragrance."
+          />
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 md:mt-12 md:gap-5">
+            {industries.filter((ind) => ind.briefExample).map((ind) => (
+              <article
+                key={ind.slug}
+                className="group flex h-full flex-col border border-charcoal/10 bg-ivory transition duration-soft hover:border-champagne/50"
+              >
+                <MediaImage
+                  mediaKey={industryMediaBySlug[ind.slug] ?? "fragranceOils"}
+                  decorative
+                  aspectClassName="aspect-[4/3]"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+                <div className="flex flex-1 flex-col border-t border-charcoal/5 p-4 md:p-5">
+                  <h3 className="font-display text-xl leading-snug text-charcoal group-hover:text-champagne-deep md:text-2xl">
+                    {ind.title}
+                  </h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-charcoal-muted">
+                    {ind.summary}
+                  </p>
+                  <div className="mt-auto flex flex-wrap items-center gap-3 pt-5">
+                    <Button href={industryQuoteHref(ind)} variant="secondary">
+                      Request a Quote
+                    </Button>
+                    <Link
+                      href={`/industries/${ind.slug}`}
+                      className="px-1 py-2.5 text-sm font-medium text-charcoal underline decoration-champagne underline-offset-4 hover:text-champagne-deep"
+                    >
+                      Explore {ind.title === "Fine Fragrance" ? "fine fragrance" : "home care & detergents"}
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="mt-7 md:mt-8">
+            <Button href="/industries" variant="ghost" className="px-0">
+              View all industries →
+            </Button>
+          </div>
+        </Container>
+      </Section>
+
       {/* Five divisions */}
       <Section id="divisions" className="bg-white">
         <Container>
@@ -82,54 +132,6 @@ export default function HomePage() {
                 aspectClassName="aspect-[16/10]"
               />
             ))}
-          </div>
-        </Container>
-      </Section>
-
-      {/* Inside Technology & Growth */}
-      <Section className="bg-charcoal text-ivory">
-        <Container>
-          <p className="text-xs font-medium uppercase tracking-wideish text-champagne-soft">
-            Inside Technology & Growth
-          </p>
-          <h2 className="mt-3 max-w-3xl font-display text-3xl leading-tight text-ivory md:text-4xl lg:text-5xl">
-            Build the Brand. Power the Business.
-          </h2>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-ivory/75 md:mt-6 md:text-lg">
-            From operational software and digital storefronts to marketing and AI chat support,
-            ADEPT helps fragrance businesses connect their products with the systems and channels
-            needed to grow.
-          </p>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 md:mt-12 md:gap-5 lg:grid-cols-2 xl:grid-cols-4">
-            {technologyServices.map((s) => (
-              <Link
-                key={s.href}
-                href={s.href}
-                className="group flex h-full flex-col border border-ivory/15 bg-charcoal-soft/40 transition duration-soft hover:border-champagne/40"
-              >
-                <MediaImage
-                  mediaKey={s.mediaKey}
-                  decorative
-                  aspectClassName="aspect-[4/3]"
-                  className="border-0 border-b border-ivory/10"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
-                  hoverScale={false}
-                />
-                <div className="flex flex-1 flex-col p-5 md:p-6">
-                  <p className="text-xs uppercase tracking-wideish text-champagne-soft">{s.label}</p>
-                  <h3 className="mt-2 font-display text-xl text-ivory md:text-2xl">{s.title}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-ivory/65">{s.summary}</p>
-                  <span className="mt-auto pt-4 text-sm font-medium text-champagne-soft group-hover:underline">
-                    Explore →
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-          <div className="mt-8 flex justify-center md:mt-10">
-            <Button href="/technology" variant="champagne" className="border-0">
-              Technology & Growth overview
-            </Button>
           </div>
         </Container>
       </Section>
@@ -253,43 +255,49 @@ export default function HomePage() {
         </Container>
       </Section>
 
-      {/* Industries */}
-      <Section className="bg-white">
+      {/* Inside Technology & Growth */}
+      <Section className="bg-charcoal text-ivory">
         <Container>
-          <SectionHeading
-            eyebrow="Industries we serve"
-            title="Industries shaped by fragrance"
-          />
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 md:mt-12 md:gap-5 lg:grid-cols-4">
-            {industries.map((ind) => (
+          <p className="text-xs font-medium uppercase tracking-wideish text-champagne-soft">
+            Inside Technology & Growth
+          </p>
+          <h2 className="mt-3 max-w-3xl font-display text-3xl leading-tight text-ivory md:text-4xl lg:text-5xl">
+            Build the Brand. Power the Business.
+          </h2>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-ivory/75 md:mt-6 md:text-lg">
+            From operational software and digital storefronts to marketing and AI chat support,
+            ADEPT helps fragrance businesses connect their products with the systems and channels
+            needed to grow.
+          </p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 md:mt-12 md:gap-5 lg:grid-cols-2 xl:grid-cols-4">
+            {technologyServices.map((s) => (
               <Link
-                key={ind.slug}
-                href={`/industries/${ind.slug}`}
-                className="group flex h-full flex-col border border-charcoal/10 bg-ivory transition duration-soft hover:border-champagne/50"
+                key={s.href}
+                href={s.href}
+                className="group flex h-full flex-col border border-ivory/15 bg-charcoal-soft/40 transition duration-soft hover:border-champagne/40"
               >
                 <MediaImage
-                  mediaKey={industryMediaBySlug[ind.slug] ?? "fragranceOils"}
+                  mediaKey={s.mediaKey}
                   decorative
                   aspectClassName="aspect-[4/3]"
-                  sizes="(max-width: 768px) 100vw, 25vw"
+                  className="border-0 border-b border-ivory/10"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
+                  hoverScale={false}
                 />
-                <div className="flex flex-1 flex-col border-t border-charcoal/5 p-4 md:p-5">
-                  <h3 className="font-display text-xl leading-snug text-charcoal group-hover:text-champagne-deep md:text-2xl">
-                    {ind.title}
-                  </h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-charcoal-muted">
-                    {ind.summary}
-                  </p>
-                  <span className="mt-auto pt-4 text-sm font-medium text-charcoal underline-offset-4 group-hover:underline">
+                <div className="flex flex-1 flex-col p-5 md:p-6">
+                  <p className="text-xs uppercase tracking-wideish text-champagne-soft">{s.label}</p>
+                  <h3 className="mt-2 font-display text-xl text-ivory md:text-2xl">{s.title}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-ivory/65">{s.summary}</p>
+                  <span className="mt-auto pt-4 text-sm font-medium text-champagne-soft group-hover:underline">
                     Explore →
                   </span>
                 </div>
               </Link>
             ))}
           </div>
-          <div className="mt-7 md:mt-8">
-            <Button href="/industries" variant="ghost" className="px-0">
-              View all industries →
+          <div className="mt-8 flex justify-center md:mt-10">
+            <Button href="/technology" variant="champagne" className="border-0">
+              Technology & Growth overview
             </Button>
           </div>
         </Container>
@@ -297,7 +305,7 @@ export default function HomePage() {
 
       <QuoteCta
         title="Request a quotation"
-        description="Brief fragrance, packaging, manufacturing, private label, or Technology & Growth requirements. We respond by email."
+        description="Share your product, expected quantity and what you need: concentrates, packaging, manufacturing or a finished private-label product. We respond by email."
         showEmail
       />
     </>
