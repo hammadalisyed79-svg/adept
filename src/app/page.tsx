@@ -16,9 +16,9 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Home",
-  absoluteTitle: `${company.heroHeadline.replace(/\.\s*$/, "")} | ${company.name}`,
+  absoluteTitle: `Fine & Industrial Fragrance Supply | ${company.name}`,
   description:
-    "B2B fragrance concentrates, packaging, manufacturing, private label, and Technology & Growth — from brief to finished product with ADEPT Fragrances.",
+    "B2B fragrance concentrates for perfumes, detergents and home care. Request a quote for fragrance supply, packaging, toll manufacturing or private label.",
   path: "/",
   image: "/images/adept/hero-fragrance-solutions.png",
   imageAlt: "Fragrance solutions from ADEPT Fragrances",

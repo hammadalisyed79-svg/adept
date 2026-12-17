@@ -12,11 +12,11 @@ function entry(
   path: string,
   priority: number,
   changeFrequency: Freq = "monthly",
-  lastModified: Date = new Date(),
+  lastModified?: Date,
 ) {
   return {
     url: path ? `${base}${path}` : base,
-    lastModified,
+    ...(lastModified ? { lastModified } : {}),
     changeFrequency,
     priority,
   };
