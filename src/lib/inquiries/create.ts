@@ -4,6 +4,7 @@ import {
   NotificationStatus,
   type BusinessInquiry,
   type InquiryType,
+  type Prisma,
 } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { getErpAdapter } from "@/lib/erp/adapter";
@@ -138,15 +139,49 @@ export async function createBusinessInquiry(
 ): Promise<CreateInquiryResult> {
   const reference = generateInquiryReference();
   const ipHash = meta.ip ? hashIp(meta.ip) : undefined;
-  const email = input.email.toLowerCase();
+  const data = toCreateData(input);
 
+  // A buyer can send distinct fragrance briefs from either industry landing
+  // page. Preserve the two-minute retry guard, but match the persisted brief
+  // rather than its broad service alone. Source URL and browser metadata are
+  // intentionally excluded, so revisiting a brief through another link is a retry.
+  const sameFragranceBrief: Prisma.BusinessInquiryWhereInput =
+    data.inquiryType === "FRAGRANCE_TRADING"
+      ? {
+          contactName: data.contactName,
+          companyName: data.companyName,
+          phone: data.phone,
+          country: data.country,
+          industry: data.industry,
+          productCategory: data.productCategory,
+          estimatedQuantity: data.estimatedQuantity,
+          quantityUnit: data.quantityUnit,
+          projectDescription: data.projectDescription,
+          targetPrice: data.targetPrice ?? null,
+          fragranceDirection: data.fragranceDirection ?? null,
+          requiredConcentration: data.requiredConcentration ?? null,
+          bottleSize: data.bottleSize ?? null,
+          packagingRequirements: data.packagingRequirements ?? null,
+          expectedTimeline: data.expectedTimeline ?? null,
+          sampleRequirements: data.sampleRequirements ?? null,
+          packagingCategories: data.packagingCategories ?? null,
+          deliveryDestination: data.deliveryDestination ?? null,
+          componentReference: data.componentReference ?? null,
+          matchingRequirements: data.matchingRequirements ?? null,
+          material: data.material ?? null,
+          colourFinish: data.colourFinish ?? null,
+          capacitySize: data.capacitySize ?? null,
+          lineItemsJson: data.lineItemsJson ?? null,
+        }
+      : {};
   const recent = await prisma.businessInquiry.findFirst({
     where: {
-      email,
-      inquiryType: input.inquiryType,
+      email: data.email,
+      inquiryType: data.inquiryType,
       createdAt: { gte: new Date(Date.now() - 2 * 60 * 1000) },
+      ...sameFragranceBrief,
     },
-    orderBy: { createdAt: "desc" },
+    select: { id: true },
   });
 
   if (recent) {
@@ -160,7 +195,6 @@ export async function createBusinessInquiry(
 
   let inquiry: BusinessInquiry;
   try {
-    const data = toCreateData(input);
     inquiry = await prisma.businessInquiry.create({
       data: {
         reference,
