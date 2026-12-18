@@ -100,6 +100,21 @@ export async function sendInquiryNotification(
       `Industry: ${inquiry.industry}`,
       `Category: ${inquiry.productCategory}`,
       `Quantity: ${inquiry.estimatedQuantity} ${inquiry.quantityUnit}`,
+      inquiry.fragranceDirection
+        ? `Fragrance direction: ${inquiry.fragranceDirection}`
+        : "",
+      inquiry.requiredConcentration
+        ? `Required concentration: ${inquiry.requiredConcentration}`
+        : "",
+      inquiry.sampleRequirements
+        ? `Sample requirements: ${inquiry.sampleRequirements}`
+        : "",
+      inquiry.targetPrice
+        ? `Target price: ${inquiry.targetPrice}`
+        : "",
+      inquiry.expectedTimeline
+        ? `Expected timeline: ${inquiry.expectedTimeline}`
+        : "",
       inquiry.packagingCategories
         ? `Packaging categories: ${inquiry.packagingCategories}`
         : "",
